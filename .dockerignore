@@ -1,0 +1,40 @@
+# Git
+.git
+.gitignore
+.gitattributes
+
+# Documentation (except what's needed)
+*.md
+!README.md
+
+# Build artifacts
+*.o
+server
+server-prod
+*.obj
+*.exe
+
+# Logs
+*.log
+logs/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*~
+
+# Windows build files
+*.bat
+
+# Development files
+server-additions.asm
+server-prod.asm

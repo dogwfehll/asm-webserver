@@ -1,0 +1,38 @@
+version: '3.8'
+
+services:
+  asmserver:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: asmserver:latest
+    container_name: asmserver
+    ports:
+      - "8080:8080"
+    volumes:
+      # Mount logs to host for persistence
+      - ./logs:/var/log/asmserver
+    environment:
+      - TZ=UTC
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+    networks:
+      - asmserver-network
+    # Resource limits for production
+    deploy:
+      resources:
+        limits:
+          cpus: '2.0'
+          memory: 512M
+        reservations:
+          cpus: '0.5'
+          memory: 128M
+
+networks:
+  asmserver-network:
+    driver: bridge
